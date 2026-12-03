@@ -19,6 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Create browser config
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          test -n "$SUPABASE_URL" || (echo "Missing SUPABASE_URL repository secret" && exit 1)
+          test -n "$SUPABASE_ANON_KEY" || (echo "Missing SUPABASE_ANON_KEY repository secret" && exit 1)
+          node -e "require('fs').writeFileSync('config.js', 'window.WU_SUPABASE = ' + JSON.stringify({url: process.env.SUPABASE_URL, anonKey: process.env.SUPABASE_ANON_KEY}) + ';\\n')"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
