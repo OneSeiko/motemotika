@@ -12,7 +12,7 @@
 2. В SQL Editor выполнить `supabase/schema.sql`.
 3. В Authentication создать две учётные записи по email (ученик и преподаватель). Публичную регистрацию оставить выключенной.
 4. Выполнить в SQL Editor команду из конца схемы, подставив email преподавателя. Она назначает роль teacher; пароль и секретный ключ в проект не добавлять.
-5. Скопировать `config.js.example` как `config.js`, подставить Project URL и publishable/anon key из Supabase.
+5. Для локального просмотра скопировать `config.js.example` как `config.js` и подставить Project URL и publishable/anon key из Supabase. Для ручной публикации Pages добавить в настройках GitHub Actions secrets `SUPABASE_URL` и `SUPABASE_ANON_KEY`.
 6. Определить хостинг. GitHub Pages отдаёт файлы публично даже при наличии формы входа. Не включать публикацию, если требуется скрыть сам сайт и банк заданий от посетителей без аккаунта.
 7. После выбора хостинга разрешить его URL в Supabase Authentication → URL Configuration и создать закрытый вход.
 
