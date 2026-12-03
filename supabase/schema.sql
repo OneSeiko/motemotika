@@ -116,6 +116,27 @@ grant select, insert on public.practice_attempts to authenticated;
 grant select, insert, delete on public.task_completions to authenticated;
 grant select, insert on public.vocabulary_attempts to authenticated;
 
+
+create table if not exists public.legacy_snapshots (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  storage_key text not null,
+  state jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key(user_id, storage_key)
+);
+
+alter table public.legacy_snapshots enable row level security;
+drop policy if exists "learner reads own legacy snapshots" on public.legacy_snapshots;
+create policy "learner or teacher reads legacy snapshots" on public.legacy_snapshots
+for select to authenticated using (user_id = auth.uid() or public.is_wu_teacher());
+drop policy if exists "learner writes own legacy snapshots" on public.legacy_snapshots;
+create policy "learner writes own legacy snapshots" on public.legacy_snapshots
+for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "learner updates own legacy snapshots" on public.legacy_snapshots;
+create policy "learner updates own legacy snapshots" on public.legacy_snapshots
+for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+grant select, insert, update on public.legacy_snapshots to authenticated;
+
 -- After creating both users in Supabase Authentication, assign the teacher role:
 -- update public.profiles p
 -- set role='teacher', display_name='Анастасия'
