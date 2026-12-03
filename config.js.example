@@ -1,0 +1,5 @@
+// Copy to config.js and fill these two public client values from Supabase.
+window.WU_SUPABASE = {
+  url: "",
+  anonKey: ""
+};
