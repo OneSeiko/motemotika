@@ -94,9 +94,13 @@ create policy "learner or teacher reads attempts" on public.practice_attempts
 for select to authenticated using (user_id = auth.uid() or public.is_wu_teacher());
 
 drop policy if exists "learner manages own completions" on public.task_completions;
-create policy "learner manages own completions" on public.task_completions
-for all to authenticated using (user_id = auth.uid() or public.is_wu_teacher())
-with check (user_id = auth.uid());
+drop policy if exists "learner reads own completions" on public.task_completions;
+create policy "learner or teacher reads completions" on public.task_completions
+for select to authenticated using (user_id = auth.uid() or public.is_wu_teacher());
+create policy "learner inserts own completions" on public.task_completions
+for insert to authenticated with check (user_id = auth.uid());
+create policy "learner deletes own completions" on public.task_completions
+for delete to authenticated using (user_id = auth.uid());
 
 drop policy if exists "learner writes own vocabulary" on public.vocabulary_attempts;
 create policy "learner writes own vocabulary" on public.vocabulary_attempts
